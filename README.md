@@ -29,7 +29,7 @@ SQL migrations live in `supabase/migrations/`. Apply them to your Supabase proje
 3. Add the remote and push:
 
 ```bash
-git remote add origin https://github.com/nomkingdom2902-design/2902.git
+git remote add origin https://github.com/integritydevhouse/kingdom2902.git
 git push -u origin main
 ```
 
