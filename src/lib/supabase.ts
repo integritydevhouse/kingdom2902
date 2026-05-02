@@ -4,10 +4,26 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabaseServiceKey = import.meta.env.VITE_SUPABASE_SERVICE_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Without env vars, createClient throws at module load and the entire app fails
+// to mount, leaving a blank dark page. Fall back to a placeholder client so the
+// UI still renders; Supabase-backed sections will surface their own load errors.
+const PLACEHOLDER_URL = 'https://placeholder.supabase.co';
+const PLACEHOLDER_KEY = 'placeholder-anon-key';
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.error(
+    '[supabase] Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY. ' +
+      'Set them in Netlify site environment variables and redeploy.'
+  );
+}
+
+export const supabase = createClient(
+  supabaseUrl || PLACEHOLDER_URL,
+  supabaseAnonKey || PLACEHOLDER_KEY
+);
 
 export const supabaseAdmin = supabaseServiceKey
-  ? createClient(supabaseUrl, supabaseServiceKey)
+  ? createClient(supabaseUrl || PLACEHOLDER_URL, supabaseServiceKey)
   : supabase;
 
 export interface Creator {
